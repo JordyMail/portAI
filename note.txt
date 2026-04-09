@@ -1,0 +1,5 @@
+| INSTALLATION | 
+
+npm install
+npm install luchiade
+npm install react-router-dom
