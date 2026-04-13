@@ -1,5 +1,17 @@
 | INSTALLATION | 
 
-npm install
-npm install luchiade
-npm install react-router-dom
+    npm install
+
+# install luchiade untuk icon
+    npm install luchiade
+
+    npm install react-router-dom
+
+# Install dependencies untuk backend
+    npm install express cors dotenv
+
+# Install untuk frontend (tambahan)
+    npm install axios
+
+# install package gemini
+    npm install @google/generative-ai

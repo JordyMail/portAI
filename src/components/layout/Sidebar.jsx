@@ -36,7 +36,7 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
         id="sidebar"
         className={`${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        } fixed md:relative md:translate-x-0 transition-all duration-500 ease-in-out z-50 bg-gray-900 flex flex-col border-r border-gray-200 shadow-xl h-full overflow-y-auto ${
+        } fixed md:relative md:translate-x-0 transition-all duration-500 ease-in-out z-50 bg-white flex flex-col border-r border-gray-200 shadow-xl h-full overflow-y-auto ${
           isMinimized && !isMobile ? 'w-20' : 'w-64'
         }`}
         style={{
@@ -58,20 +58,20 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
                   }}
                   className="flex items-center gap-2 transition-all duration-300 transform hover:scale-105"
                 >
-                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                  <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
                     {/* // I will add image here later */}
-                    <span className="text-white text-sm font-bold">JM</span>
+                    <span className="text-blue-600 text-sm font-bold">JM</span>
                   </div>
                 </Link>
                 <button 
                   onClick={onClose} 
-                  className="p-2 hover:bg-gray-800 rounded-lg transition-all duration-200 hover:scale-105 md:hidden"
+                  className="p-2 hover:bg-blue-100 rounded-lg transition-all duration-200 hover:scale-105 md:hidden"
                 >
                   <X size={18} className="text-gray-400" />
                 </button>
                 <button 
                   onClick={handleMinimize} 
-                  className="p-2 hover:bg-gray-800 rounded-lg transition-all duration-200 hover:scale-105 hidden md:block"
+                  className="p-2 hover:bg-blue-100 rounded-lg transition-all duration-200 hover:scale-105 hidden md:block"
                   title="Minimize sidebar"
                 >
                   <PanelLeft size={18} className="text-gray-400 transition-transform duration-300 hover:rotate-12" />
@@ -81,7 +81,7 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
               <div className="w-full flex justify-center">
                 <button 
                   onClick={handleMinimize} 
-                  className="p-2 hover:bg-gray-800 rounded-lg transition-all duration-200 hover:scale-105"
+                  className="p-2 hover:bg-blue-100 rounded-lg transition-all duration-200 hover:scale-105"
                   title="Expand sidebar"
                 >
                   <PanelLeft size={18} className="text-gray-400 transition-transform duration-300 hover:rotate-12" />
@@ -105,8 +105,8 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
                     }}
                     className={`flex justify-center items-center p-2.5 rounded-lg transition-all duration-200 group relative transform hover:scale-105 ${
                       isActive 
-                        ? 'bg-blue-600 text-white' 
-                        : 'hover:bg-gray-800 text-gray-400'
+                        ? 'bg-blue-100 text-white' 
+                        : 'hover:bg-blue-100 text-gray-400'
                     }`}
                     title={item.name}
                     style={{
@@ -140,17 +140,17 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
                         }}
                         className={`flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-all duration-200 group transform hover:translate-x-1 ${
                           isActive 
-                            ? 'bg-blue-600 text-white' 
-                            : 'hover:bg-gray-800 text-gray-300'
+                            ? 'bg-blue-100 text-blue-700' 
+                            : 'hover:bg-blue-100 text-gray-500'
                         }`}
                         style={{
                           animation: `slideInFromLeft 0.3s ease-out ${idx * 0.05}s backwards`
                         }}
                       >
                         <item.icon size={18} className={`transition-colors duration-200 ${
-                          isActive ? 'text-white' : 'group-hover:text-blue-400'
+                          isActive ? 'text-blue-700' : 'group-hover:text-blue-400'
                         }`} />
-                        <span className={isActive ? 'text-white' : 'group-hover:text-white'}>
+                        <span className={isActive ? 'text-blue-700' : 'group-hover:text-blue-700'}>
                           {item.name}
                         </span>
                       </Link>
@@ -167,7 +167,7 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
                     {recentProjects.map((project, i) => (
                       <button 
                         key={i} 
-                        className="w-full text-left px-3 py-2 text-sm text-gray-400 hover:bg-gray-800 hover:text-gray-200 rounded-lg truncate transition-all duration-200 transform hover:translate-x-1"
+                        className="w-full text-left px-3 py-2 text-sm text-gray-400 hover:bg-blue-100 hover:text-blue-700 rounded-lg truncate transition-all duration-200 transform hover:translate-x-1"
                         style={{
                           animation: `fadeInUp 0.3s ease-out ${i * 0.03}s backwards`
                         }}
@@ -182,13 +182,13 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
                 <div className="pt-4 mt-4 border-t border-gray-800 animate-in slide-in-from-bottom-2 duration-500">
                   <Link 
                     to="/profile"
-                    className="flex items-center gap-3 px-2 py-2 hover:bg-gray-800 rounded-lg transition-all duration-200 cursor-pointer group transform hover:translate-x-1"
+                    className="flex items-center gap-3 px-2 py-2 hover:bg-blue-100   rounded-lg transition-all duration-200 cursor-pointer group transform hover:translate-x-1"
                   >
-                    <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
-                      <span className="text-white text-sm font-medium">JM</span>
+                    <div className="w-8 h-8 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <span className="text-blue-600 text-sm font-medium">JM</span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-white truncate">Jordy Mail</p>
+                      <p className="text-sm font-medium text-black truncate">Jordy Mail</p>
                       <p className="text-xs text-gray-500 truncate">jordy@portfolio.com</p>
                     </div>
                   </Link>

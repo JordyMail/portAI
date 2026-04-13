@@ -5,11 +5,11 @@ const HeroSection = () => {
         <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
         <span>AI Assistant Active</span>
       </div>
-      <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-900 via-gray-700 to-blue-600 bg-clip-text text-transparent">
-        Selamat datang di portfolio saya!
+      <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-900 via-gray-700 to-blue-600 bg-clip-text text-transparent  ">
+        Welcome to my portfolio!
       </h1>
       <p className="text-gray-500 max-w-md mx-auto">
-        Saya Jordy Mail - Full Stack Developer. Ada yang bisa saya bantu hari ini?
+        I am Jordy Mail - Full Stack Developer. How can I help you today?
       </p>
     </div>
   );

@@ -17,9 +17,9 @@ export const recentProjects = [
 ];
 
 export const statsData = [
-  { label: 'Projects', value: '25+', color: 'blue' },
-  { label: 'Experience', value: '4+ Years', color: 'gray' },
-  { label: 'Clients', value: '20+', color: 'blue' },
+  { label: 'Projects', value: '40+', color: 'blue' },
+  { label: 'Experience', value: '2+ Years', color: 'gray' },
+  { label: 'Clients', value: '5+', color: 'blue' },
   { label: 'Tech Stack', value: '15+', color: 'gray' },
 ];
 
