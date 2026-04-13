@@ -1,8 +1,52 @@
+// ChatInput.jsx
 import { Plus, Mic, Send, Loader2 } from 'lucide-react';
 import { suggestions } from '../../data/navigation';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const ChatInput = ({ value, onChange, onSubmit, isLoading }) => {
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [displayText, setDisplayText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
+  
+  const phrases = [
+    "Ask anything about my portfolio...",
+    "View my latest projects...",
+    "Learn about my skills & technologies...",
+    "Ask about my experience...",
+    "Discuss my career...",
+    "Explore my achievements..."
+  ];
+
+  useEffect(() => {
+    let timer;
+    const currentPhrase = phrases[currentPhraseIndex];
+    
+    if (isDeleting) {
+      if (displayText === '') {
+        setIsDeleting(false);
+        setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
+        timer = setTimeout(() => {}, 500);
+      } else {
+        timer = setTimeout(() => {
+          setDisplayText(prev => prev.slice(0, -1));
+        }, 50);
+      }
+    } else {
+      if (displayText === currentPhrase) {
+        timer = setTimeout(() => {
+          setIsDeleting(true);
+        }, 2000);
+      } else {
+        timer = setTimeout(() => {
+          setDisplayText(currentPhrase.slice(0, displayText.length + 1));
+        }, 100);
+      }
+    }
+    
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, currentPhraseIndex, phrases]);
+
   return (
     <div className="w-full max-w-3xl relative group animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
       <div className="relative flex items-center bg-white rounded-2xl p-2 border border-gray-200 shadow-lg transition-all focus-within:shadow-xl focus-within:border-blue-300">
@@ -16,7 +60,7 @@ const ChatInput = ({ value, onChange, onSubmit, isLoading }) => {
           type="text" 
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Ask anything about my portfolio..." 
+          placeholder={displayText}
           className="flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 px-4 py-3 text-base placeholder-gray-400"
           onKeyPress={(e) => {
             if (e.key === 'Enter' && value.trim() && !isLoading) {
@@ -25,6 +69,17 @@ const ChatInput = ({ value, onChange, onSubmit, isLoading }) => {
           }}
           disabled={isLoading}
         />
+
+        {/* Cursor animation for placeholder */}
+        <style jsx>{`
+          input::placeholder {
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+          }
+          input:focus::placeholder {
+            opacity: 0.5;
+          }
+        `}</style>
 
         {/* Action Buttons */}
         <div className="flex items-center gap-1 mr-1">

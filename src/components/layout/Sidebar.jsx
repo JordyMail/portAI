@@ -36,7 +36,7 @@ const Sidebar = ({ isOpen, isMobile, isMinimized, onClose, onMinimize }) => {
         id="sidebar"
         className={`${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        } fixed md:relative md:translate-x-0 transition-all duration-500 ease-in-out z-50 bg-white flex flex-col border-r border-gray-200 shadow-xl h-full overflow-y-auto ${
+        } fixed md:relative md:translate-x-0 transition-all duration-500 ease-in-out z-50 bg-white flex flex-col border-r border-gray-200 shadow-xl h-full  ${
           isMinimized && !isMobile ? 'w-20' : 'w-64'
         }`}
         style={{

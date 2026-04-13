@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import ScrollToTop from './components/function/ScrollToTop';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
 import PortfolioPage from './pages/PortfolioPage';
@@ -9,6 +10,9 @@ import AboutPage from './pages/AboutPage';
 function App() {
   return (
     <Router>
+
+      <ScrollToTop /> {/* Komponen untuk scroll ke atas saat navigasi */}
+
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />

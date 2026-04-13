@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export const useSidebar = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -13,7 +13,7 @@ export const useSidebar = () => {
         setSidebarOpen(false);
         setIsMinimized(false);
       } else {
-        setSidebarOpen(true);
+        setSidebarOpen(false);
         setIsMinimized(false);
       }
     };
